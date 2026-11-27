@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Met a un clic · Buscar obras</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="cabecera">
+        <a class="logo" href="../index.html">El Met <span>a un clic</span></a>
+        <nav>
+            <a href="../index.html">Resumen</a>
+            <a href="buscar.html" class="activo">Buscar obras</a>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <section class="intro">
+            <h1>Buscar y filtrar obras</h1>
+            <p>Busca por artista, título o tema (en inglés: <em>Rembrandt</em>, <em>horse</em>, <em>Egypt</em>...) y afina los resultados con los filtros.</p>
+        </section>
+
+        <form id="form-busqueda" class="buscador">
+            <input type="search" id="texto" placeholder="Ej.: Rembrandt, landscape, samurai..." aria-label="Texto de búsqueda">
+            <button type="submit" class="boton">Buscar</button>
+        </form>
+
+        <section class="filtros panel">
+            <div class="filtro">
+                <label for="filtro-departamento">Departamento</label>
+                <select id="filtro-departamento"><option value="">Todos</option></select>
+            </div>
+            <div class="filtro">
+                <label for="filtro-siglo">Siglo</label>
+                <select id="filtro-siglo"><option value="">Todos</option></select>
+            </div>
+            <div class="filtro">
+                <label for="filtro-tipo">Tipo de obra</label>
+                <select id="filtro-tipo"><option value="">Todos</option></select>
+            </div>
+            <div class="filtro filtro-casillas">
+                <label><input type="checkbox" id="filtro-imagen" checked> Solo con imagen</label>
+                <label><input type="checkbox" id="filtro-sala"> Solo expuestas en sala</label>
+            </div>
+            <button type="button" class="boton boton-secundario" id="limpiar">Limpiar filtros</button>
+        </section>
+
+        <p id="contador" class="contador"></p>
+        <section id="resultados" class="rejilla"></section>
+    </main>
+
+    <footer class="pie">Datos e imágenes: API de colecciones del Metropolitan Museum of Art · Proyecto DWEC04</footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/buscar.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Met a un clic · Ficha de la obra</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="cabecera">
+        <a class="logo" href="../index.html">El Met <span>a un clic</span></a>
+        <nav>
+            <a href="../index.html">Resumen</a>
+            <a href="buscar.html">Buscar obras</a>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <a class="volver" href="../index.html">&larr; Volver al ranking</a>
+
+        <!-- Ficha de la obra seleccionada -->
+        <section id="ficha"></section>
+
+        <!-- Elemento interactivo: gráfico de las obras relacionadas -->
+        <section id="seccion-grafico" class="panel oculto">
+            <div class="panel-cabecera">
+                <div>
+                    <h2 id="titulo-grafico">Obras del mismo artista</h2>
+                    <p id="subtitulo-grafico" class="nota"></p>
+                </div>
+                <div class="interruptor" role="group" aria-label="Agrupar obras">
+                    <button class="activo" data-modo="decada">Por década</button>
+                    <button data-modo="tipo">Por tipo de obra</button>
+                </div>
+            </div>
+            <div class="contenedor-grafico">
+                <canvas id="grafico"></canvas>
+            </div>
+            <p class="nota">Pasa el ratón por una barra para ver el número de obras y pulsa en ella para verlas debajo. La barra oscura es el grupo de la obra actual.</p>
+
+            <div id="obras-grupo"></div>
+        </section>
+    </main>
+
+    <footer class="pie">Datos e imágenes: API de colecciones del Metropolitan Museum of Art · Proyecto DWEC04</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/detalle.js"></script>
+</body>
+</html>
